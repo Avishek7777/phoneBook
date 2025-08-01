@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block head %}
+<title>Creat New</title>
+{% endblock %} {% block body %}
+<div class="container">
+  <h1 class="text-center my-3">Add the Details to Create a New Contact</h1>
+  <form action="/add" method="POST">
+    <label for="name" class="form-label">Enter Contact Name</label>
+    <input type="text" name="name" class="form-control mb-2" id="name" />
+
+    <label for="number" class="form-label">Enter Contact Number</label>
+    <input type="text" name="number" class="form-control mb-2" id="number" />
+
+    <label for="email" class="form-label"> Enter Contact Email</label>
+    <input type="text" name="email" class="form-control mb-2" id="email" />
+
+    <input type="submit" class="btn btn-primary mt-3" value="Create" />
+  </form>
+</div>
+
+{% endblock %}

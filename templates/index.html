@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block head %}
+<title>Phonebook Contacts</title>
+{% endblock %} {% block body %}
+<div class="container">
+  <h1 class="text-center my-3">My Phonebook</h1>
+  {% if contacts | length < 1 %}
+  <h3 class="text-center mt-5">No Contacts to Show</h3>
+  {% else %}
+  <div class="contacts">
+    {% for contact in contacts %}
+    <div
+      class="contact p-3 w-50 mx-auto border d-flex justify-content-evenly align-items-center"
+    >
+      <div class="info">
+        <p>{{contact.name}}</p>
+        <p>{{contact.number}}</p>
+      </div>
+      <div class="operations">
+        <a href="/edit/{{contact.id}}">Edit</a>
+        <a href="/contact/{{contact.id}}">View</a>
+        <a href="/delete/{{contact.id}}">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
